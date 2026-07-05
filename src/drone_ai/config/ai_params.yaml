@@ -1,0 +1,7 @@
+# AI parameters
+
+detector_node:
+  ros__parameters:
+    model_path: ''
+    confidence_threshold: 0.5
+    labels_file: ''
