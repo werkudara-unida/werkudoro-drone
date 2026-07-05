@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="outdoor_world">
+
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- Light -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>
+    </include>
+
+    <!-- Simple building for obstacle avoidance -->
+    <model name="building_1">
+      <static>true</static>
+      <pose>10 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box><size>4 4 6</size></box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.4 0.2 1</ambient>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box><size>4 4 6</size></box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Tree for obstacle -->
+    <model name="tree_1">
+      <static>true</static>
+      <pose>5 8 0 0 0 0</pose>
+      <link name="trunk">
+        <visual name="trunk_visual">
+          <geometry>
+            <cylinder><radius>0.2</radius><length>3</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.4 0.25 0.1 1</ambient>
+          </material>
+        </visual>
+        <collision name="trunk_collision">
+          <geometry>
+            <cylinder><radius>0.2</radius><length>3</length></cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <link name="canopy">
+        <visual name="canopy_visual">
+          <geometry>
+            <sphere><radius>2</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+          </material>
+        </visual>
+        <collision name="canopy_collision">
+          <geometry>
+            <sphere><radius>2</radius></sphere>
+          </geometry>
+        </collision>
+        <pose>0 0 3.5 0 0 0</pose>
+      </link>
+    </model>
+
+    <gravity>0 0 -9.81</gravity>
+    <magnetic_field>0 0 0</magnetic_field>
+
+    <atmosphere type="day">
+      <temperature>288.15</temperature>
+      <pressure>101325</pressure>
+      <density>1.225</density>
+    </atmosphere>
+
+  </world>
+</sdf>
