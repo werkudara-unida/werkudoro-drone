@@ -1,0 +1,44 @@
+# Drone physical parameters
+drone:
+  mass: 1.5  # kg (total)
+
+  # Arm geometry
+  arm_length: 0.25  # meters
+  arm_width: 0.03
+  arm_height: 0.02
+
+  # Body geometry
+  body_width: 0.15
+  body_length: 0.15
+  body_height: 0.05
+
+  # Motor
+  motor_radius: 0.015
+  motor_height: 0.025
+  motor_mass: 0.05
+
+  # Propeller
+  prop_radius: 0.12
+  prop_mass: 0.01
+
+  # Moment of inertia (kg*m^2)
+  ixx: 0.012
+  iyy: 0.012
+  izz: 0.022
+
+  # Thrust model: thrust = thrust_coeff * rpm^2
+  thrust_coeff: 1.5e-5
+
+  # Torque model: torque = torque_coeff * rpm^2
+  torque_coeff: 2.0e-7
+
+  # Drag coefficients
+  drag_linear: 0.1
+  drag_angular: 0.01
+
+  # Motor
+  max_rpm: 12000
+  min_rpm: 1000
+
+  # Propeller direction (1=CW, -1=CCW)
+  motor_directions: [1, -1, 1, -1]
