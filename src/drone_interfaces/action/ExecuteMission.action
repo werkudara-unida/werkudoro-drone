@@ -1,0 +1,12 @@
+# Execute a mission
+# Goal
+drone_interfaces/Mission mission
+---
+# Result
+bool success
+string message
+---
+# Feedback
+int32 current_waypoint
+int32 total_waypoints
+string status
