@@ -1,0 +1,46 @@
+# Sample mission file
+# Coordinates are in local frame (meters from spawn point)
+
+mission_id: "mission_001"
+mission_name: "Test Flight"
+
+waypoints:
+  - latitude: 5.0
+    longitude: 0.0
+    altitude: 3.0
+    yaw: 0.0
+    hold_time: 2.0
+    acceptance_radius: 0.5
+    action: 0
+
+  - latitude: 5.0
+    longitude: 5.0
+    altitude: 3.0
+    yaw: 1.57
+    hold_time: 2.0
+    acceptance_radius: 0.5
+    action: 0
+
+  - latitude: 0.0
+    longitude: 5.0
+    altitude: 3.0
+    yaw: 3.14
+    hold_time: 2.0
+    acceptance_radius: 0.5
+    action: 0
+
+  - latitude: 0.0
+    longitude: 0.0
+    altitude: 3.0
+    yaw: 4.71
+    hold_time: 2.0
+    acceptance_radius: 0.5
+    action: 0
+
+  - latitude: 0.0
+    longitude: 0.0
+    altitude: 0.5
+    yaw: 0.0
+    hold_time: 3.0
+    acceptance_radius: 0.5
+    action: 3
