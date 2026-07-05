@@ -16,6 +16,7 @@ setup(
             'attitude_controller = drone_control.attitude_controller:main',
             'position_controller = drone_control.position_controller:main',
             'command_node = drone_control.command_node:main',
+            'drone_state_publisher = drone_control.drone_state_publisher:main',
         ],
     },
 )
