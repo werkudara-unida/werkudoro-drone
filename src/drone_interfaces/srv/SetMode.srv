@@ -1,0 +1,6 @@
+# Set flight mode
+---
+uint8 mode  # 0=MANUAL, 1=ALTITUDE_HOLD, 2=POSITION, 3=MISSION
+---
+bool success
+string message
