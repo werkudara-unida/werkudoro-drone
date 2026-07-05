@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="gps" params="prefix parent">
+    <link name="${prefix}link">
+      <visual>
+        <geometry>
+          <box size="0.02 0.02 0.005"/>
+        </geometry>
+        <material name="${prefix}mat">
+          <color rgba="0.0 0.0 0.8 1.0"/>
+        </material>
+      </visual>
+      <inertial>
+        <mass value="0.01"/>
+        <inertia ixx="0.000001" ixy="0" ixz="0"
+                 iyy="0.000001" iyz="0" izz="0.000001"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}link"/>
+      <origin xyz="0.05 0 0.03" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="${prefix}link">
+      <sensor name="gps_sensor" type="gps">
+        <always_on>true</always_on>
+        <update_rate>5</update_rate>
+        <topic>gps</topic>
+        <gps>
+          <position_sensing>
+            <horizontal><noise><mean>0</mean><stddev>0.5</stddev></noise></horizontal>
+            <vertical><noise><mean>0</mean><stddev>1.0</stddev></noise></vertical>
+          </position_sensing>
+        </gps>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+</robot>
