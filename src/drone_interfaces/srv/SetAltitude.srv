@@ -1,0 +1,6 @@
+# Set target altitude
+---
+float64 altitude  # meters above ground
+---
+bool success
+string message
