@@ -1,0 +1,41 @@
+# Master parameters for the drone system
+
+drone:
+  mass: 1.5
+  arm_length: 0.25
+  thrust_coeff: 1.5e-5
+  torque_coeff: 2.0e-7
+  max_rpm: 12000
+  min_rpm: 1000
+
+controllers:
+  altitude:
+    kp: 2.0
+    ki: 0.5
+    kd: 0.8
+  attitude:
+    roll_kp: 3.0
+    roll_ki: 0.1
+    roll_kd: 1.0
+    pitch_kp: 3.0
+    pitch_ki: 0.1
+    pitch_kd: 1.0
+    yaw_kp: 2.0
+    yaw_ki: 0.0
+    yaw_kd: 0.5
+  position:
+    x_kp: 1.0
+    x_ki: 0.05
+    x_kd: 0.3
+    y_kp: 1.0
+    y_ki: 0.05
+    y_kd: 0.3
+    z_kp: 2.0
+    z_ki: 0.5
+    z_kd: 0.8
+
+sensors:
+  imu_rate: 200
+  gps_rate: 5
+  camera_rate: 30
+  lidar_rate: 10
