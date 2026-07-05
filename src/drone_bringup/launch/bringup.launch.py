@@ -32,8 +32,17 @@ def generate_launch_description():
         )
     )
 
+    # State publisher
+    state_pub = Node(
+        package='drone_control',
+        executable='drone_state_publisher',
+        name='drone_state_publisher',
+        output='screen'
+    )
+
     return LaunchDescription([
         world_arg,
         sim_launch,
         control_launch,
+        state_pub,
     ])
