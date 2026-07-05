@@ -1,0 +1,19 @@
+# Gazebo parameters
+gz_server:
+  robot_description_topic: 'robot_description'
+  create_topic: '/gazebo/create'
+
+# Physics
+physics:
+  max_step_size: 0.001
+  real_time_factor: 1.0
+  real_time_update_rate: 1000
+
+# Drone spawn
+spawn:
+  x: 0.0
+  y: 0.0
+  z: 0.5
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
