@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="motor" params="prefix parent x y">
+    <link name="${prefix}link">
+      <visual>
+        <geometry>
+          <cylinder radius="0.015" length="0.025"/>
+        </geometry>
+        <material name="${prefix}mat">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.015" length="0.025"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.05"/>
+        <inertia ixx="0.00001" ixy="0" ixz="0"
+                 iyy="0.00001" iyz="0" izz="0.00001"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}link"/>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Top of motor (propeller mount) -->
+    <link name="${prefix}top">
+      <inertial>
+        <mass value="0.001"/>
+        <inertia ixx="0.000001" ixy="0" ixz="0"
+                 iyy="0.000001" iyz="0" izz="0.000001"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}top_joint" type="fixed">
+      <parent link="${prefix}link"/>
+      <child link="${prefix}top"/>
+      <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>
