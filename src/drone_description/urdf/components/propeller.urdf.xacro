@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="propeller" params="prefix parent direction">
+    <link name="${prefix}link">
+      <visual>
+        <geometry>
+          <cylinder radius="0.12" length="0.005"/>
+        </geometry>
+        <material name="${prefix}mat">
+          <color rgba="0.8 0.8 0.8 0.7"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.12" length="0.005"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.01"/>
+        <inertia ixx="0.00005" ixy="0" ixz="0"
+                 iyy="0.00005" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+
+    <!-- Revolute joint for visualization (spinning prop) -->
+    <joint name="${prefix}joint" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${prefix}link"/>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1000" upper="1000" effort="10" velocity="1000"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>
