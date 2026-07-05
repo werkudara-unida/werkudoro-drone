@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_ai"
+version = "0.1.0"
+description = "AI inference with TensorFlow Lite for object detection and tracking"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rclpy",
+    "sensor_msgs",
+    "std_msgs",
+    "drone_interfaces",
+    "opencv-python",
+    "cv-bridge",
+    "numpy",
+]
+
+[project.optional-dependencies]
+tflite = ["tflite-runtime"]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+detector_node = "drone_ai.detector_node:main"
+
+[tool.setuptools.packages.find]
+include = ["drone_ai*"]

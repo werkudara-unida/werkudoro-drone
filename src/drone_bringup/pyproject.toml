@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_bringup"
+version = "0.1.0"
+description = "System startup and launch configurations"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rclpy",
+    "drone_gazebo",
+    "drone_control",
+    "drone_description",
+]
+
+[tool.setuptools.packages.find]
+include = ["drone_bringup*"]

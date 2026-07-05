@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_vision"
+version = "0.1.0"
+description = "Camera processing and OpenCV-based vision"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rclpy",
+    "sensor_msgs",
+    "std_msgs",
+    "opencv-python",
+    "cv-bridge",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+camera_node = "drone_vision.camera_node:main"
+
+[tool.setuptools.packages.find]
+include = ["drone_vision*"]

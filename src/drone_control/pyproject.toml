@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_control"
+version = "0.1.0"
+description = "PID controllers and motor mixer for the drone"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rclpy",
+    "geometry_msgs",
+    "drone_interfaces",
+    "drone_utils",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+altitude_controller = "drone_control.altitude_controller:main"
+attitude_controller = "drone_control.attitude_controller:main"
+position_controller = "drone_control.position_controller:main"
+command_node = "drone_control.command_node:main"
+
+[tool.setuptools.packages.find]
+include = ["drone_control*"]

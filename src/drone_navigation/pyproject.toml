@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_navigation"
+version = "0.1.0"
+description = "Waypoint following, mission execution, and obstacle avoidance"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rclpy",
+    "geometry_msgs",
+    "drone_interfaces",
+    "drone_utils",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+waypoint_node = "drone_navigation.waypoint_node:main"
+mission_node = "drone_navigation.mission_node:main"
+obstacle_avoidance = "drone_navigation.obstacle_avoidance:main"
+
+[tool.setuptools.packages.find]
+include = ["drone_navigation*"]
