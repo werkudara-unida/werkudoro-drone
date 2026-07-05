@@ -1,0 +1,34 @@
+# Build
+build/
+install/
+log/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Gazebo
+*.ogre
+*.log
+server.log
+
+# OS
+.DS_Store
+Thumbs.db
